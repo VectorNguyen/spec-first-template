@@ -1,7 +1,11 @@
 ---
-description: Quick track for a bug or a small change. Short spec, test first, one PR.
-argument-hint: <bug or small change> [#issue]
+name: quick
+description: "Quick track for a bug or a small change: short bugfix note or new criteria, failing test, fix, verify, one PR."
+when_to_use: "Use when the user reports a bug or asks for a small change with no new screen, data, role or decision."
+argument-hint: "<bug or small change> [#issue]"
 ---
+> If you were invoked without arguments, $ARGUMENTS means the user's latest request in this conversation.
+
 Quick track for: $ARGUMENTS
 
 1. Check it qualifies (docs/workflow.md, "Choose a track"): no new screen, no new data or role, no change to an agreed decision, about a day of work. If it does not qualify, say why and suggest /grill instead. Stop.

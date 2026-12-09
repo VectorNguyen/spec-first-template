@@ -1,7 +1,11 @@
 ---
-description: Phase 5. Implement one GitHub issue, test first, on its own branch, and open a PR.
-argument-hint: #<issue number>
+name: build
+description: "Implement one GitHub issue test-first on its own branch and open a PR with the template filled in."
+when_to_use: "Use when the user asks to implement, code or work on a specific issue or task."
+argument-hint: "#<issue number>"
 ---
+> If you were invoked without arguments, $ARGUMENTS means the user's latest request in this conversation.
+
 Implement issue $ARGUMENTS. This session handles this issue only.
 
 1. Read AGENTS.md and every file its section 1 lists, plus the issue and its feature folder. Print the session check.

@@ -35,3 +35,9 @@ Copy the block, use the next number, and add it in the same PR as the change it 
 - **Decision:** a quick track for bugs and small changes; `/grill` before every full-track spec; `/critique` by a fresh agent before a plan is approved; shared terms in `docs/glossary.md`; Claude Code hooks run checks after edits and before "done".
 - **Rejected:** one process for every change (people skip it); a team of many specialised AI roles (too heavy for a small team).
 - **Affects:** `docs/workflow.md`, `.claude/commands/`, `.claude/settings.json`.
+
+## D04: Steps are skills, and AGENTS.md routes requests (Agreed, YYYY-MM-DD)
+- **Context:** slash commands only ran when someone remembered to type them, so people skipped steps.
+- **Decision:** every step is a skill in `.claude/skills/<name>/SKILL.md` that the agent can load on its own; `AGENTS.md` has a routing table from the kind of request to the first step, and the agent must stop at every gate.
+- **Rejected:** keeping `.claude/commands/` only (manual); an agent that runs all phases without gates (loses human control).
+- **Affects:** `AGENTS.md`, `.claude/skills/`, `docs/workflow.md`, README.

@@ -177,9 +177,15 @@ Rules written in a file can be forgotten; checks a machine runs cannot. `.claude
 
 A failing check is shown to Claude, which fixes it right away. The stop hook blocks only once per attempt, so it cannot loop. Hooks need Node 18+; other agents can run the same commands in CI.
 
-## Slash commands (Claude Code)
+## Skills: automatic or by name
 
-| Command | Phase |
+Each step is a skill in `.claude/skills/<name>/SKILL.md`.
+
+- **Automatic:** describe what you want in plain words ("I want to build a booking page", "login is broken on iPhone"). `AGENTS.md` routes the request, and Claude Code also loads the matching skill from its description. The AI says which step it is starting and stops at every gate.
+- **By name:** type `/grill`, `/plan`, `/build #12`… to jump to a step. The AI still tells you if an earlier gate is missing.
+- **Other agents** (Cursor, Codex, Copilot, Gemini CLI) read `AGENTS.md`, which tells them to open the matching `SKILL.md` and follow it.
+
+| Skill | Phase |
 |---|---|
 | `/grill <idea> [docs]` | 1 |
 | `/spec <idea>` | 1 |
@@ -194,4 +200,4 @@ A failing check is shown to Claude, which fixes it right away. The stop hook blo
 | `/quick <bug or change>` | quick track |
 | `/log` | any time: record a decision or a lesson |
 
-Other agents: paste the prompt from the matching file in `.claude/commands/`.
+Agents without skills: open the matching `.claude/skills/<name>/SKILL.md` and paste or follow it.

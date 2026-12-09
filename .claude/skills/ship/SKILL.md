@@ -1,5 +1,7 @@
 ---
-description: Phase 7. Final review before merge and deploy, then check the live link.
+name: ship
+description: "Final review before merge and deploy: duplication, security, all checks, then check the live link."
+when_to_use: "Use when a feature is ready to merge or deploy, or the user asks to release or ship."
 ---
 Review the current branch for release.
 

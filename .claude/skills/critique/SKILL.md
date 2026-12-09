@@ -1,7 +1,11 @@
 ---
-description: Independent, adversarial review of a spec or plan by a fresh agent that has not seen this conversation. Read-only.
-argument-hint: [specs/NNN-feature] [spec|plan]
+name: critique
+description: "Independent adversarial review of a spec or plan by a fresh subagent that has not seen the conversation: pre-mortem, hidden assumptions, simpler alternative. Read-only."
+when_to_use: "Use before the user approves a plan (and for big specs), or when they ask to challenge, stress-test or review a plan."
+argument-hint: "[specs/NNN-feature] [spec|plan]"
 ---
+> If you were invoked without arguments, $ARGUMENTS means the user's latest request in this conversation.
+
 Critique $ARGUMENTS (default: the plan of the most recent specs/NNN-* folder; use the spec if there is no plan yet).
 
 Why a fresh agent: the session that wrote a plan tends to defend it. The reviewer must judge only what is written in the files.

@@ -1,7 +1,11 @@
 ---
-description: Phase 3. Break the approved plan into small, verifiable tasks grouped by user story.
-argument-hint: [specs/NNN-feature]
+name: tasks
+description: "Break an approved plan into small, verifiable tasks grouped by user story, then draft GitHub issues for approval."
+when_to_use: "Use after the plan is approved, or when the user asks for tasks, a backlog or issues."
+argument-hint: "[specs/NNN-feature]"
 ---
+> If you were invoked without arguments, $ARGUMENTS means the user's latest request in this conversation.
+
 Create tasks.md for $ARGUMENTS from its approved spec.md and plan.md.
 
 1. Copy specs/_template/tasks.md into the feature folder.
