@@ -1,0 +1,60 @@
+# AGENTS.md: rules for AI coding agents
+
+> Read this file first in every session. It is a map, not an encyclopedia: details live in the linked files.
+> Keep it under 150 lines.
+
+## 1. Start of every session (mandatory)
+
+Before writing or changing any code, read these files **with your tools, in this session**:
+
+1. `docs/constitution.md`: project principles, stack and structure.
+2. `docs/DECISIONS.md`: decisions in force. A newer decision that says "Replaces Dxx" wins over Dxx.
+3. `docs/LESSONS.md`: mistakes made before and the rule that prevents each one.
+4. The issue you are working on, and the feature folder it points to (`specs/NNN-feature/`).
+
+Then start your first reply with:
+
+> **Session check**
+> - Read: (exact paths you opened)
+> - Decisions that apply: (IDs, or "none")
+> - Lessons that apply: (IDs, or "none")
+> - Issue / criteria: (#issue, AC IDs)
+> - Files I plan to change: (paths; mark new files as new)
+
+Memory of an earlier chat does not count as reading. If a file is missing, say so; never invent its content.
+
+## 2. Hard rules
+
+1. **No spec, no code.** Do not write product code for a feature whose `spec.md` is not approved.
+2. **Ask, don't guess.** If the spec, design and code disagree, or a business rule is unclear, stop and ask. Mark gaps in the spec as `[NEEDS CLARIFICATION: …]`.
+3. **One issue = one branch = one PR.** Branch names: `feat/<issue>-<slug>`, `fix/<issue>-<slug>`, `docs/<slug>`. Never push straight to `main`.
+4. **Test first.** For each acceptance criterion you touch, write or update the test that proves it before the implementation.
+5. **Evidence, not promises.** Only say "done" with the commands you ran and their results. If something could not be checked (missing service, key, device), say "not verified" and why.
+6. **No silent fakes.** Do not replace real persistence or APIs with hard-coded data or `localStorage` unless the spec says so and the UI shows it.
+7. **Never reverse a decision silently.** To change one, add a new entry to `docs/DECISIONS.md` that says "Replaces Dxx", in the same PR, and get it approved.
+8. **Never weaken a test to make it pass.** If a test is wrong, fix it and explain why in the PR.
+9. **Secrets stay out of the repo** and out of client bundles.
+10. **Stay in scope.** Do the issue. Note other problems you find in the PR under "Follow-ups"; do not fix them in this PR.
+
+## 3. End of every task
+
+- Run the checks listed in `docs/verification.md` for the kind of change you made.
+- Update `specs/NNN-feature/verification.md`: each criterion you covered gets its test and result.
+- If the user settled a new rule or trade-off, add it to `docs/DECISIONS.md`.
+- If you made a mistake that cost time (wrong assumption, broken flow, a fix that had to be redone), add it to `docs/LESSONS.md` with the rule that prevents it.
+- Open the PR using `.github/pull_request_template.md`. Fill every section; write "none" rather than deleting one.
+
+## 4. Map
+
+| When you need to… | Read |
+|---|---|
+| Understand the 7 phases and gates | `docs/workflow.md` |
+| Know the stack, folders, naming | `docs/constitution.md` |
+| Write a spec, plan or tasks | `specs/_template/` |
+| Check a spec before planning | `specs/_template/clarify-checklist.md` |
+| Fix a bug | `specs/_template/bugfix.md` |
+| Know which command proves what | `docs/verification.md` |
+
+## 5. When you are stuck
+
+Say where you are stuck, what you tried, and who needs to decide. Do not keep retrying the same thing, and do not mark the issue done.

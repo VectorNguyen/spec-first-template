@@ -1,0 +1,46 @@
+name: Task
+description: One task from a feature's tasks.md. One issue = one branch = one PR.
+title: "[T0xx] "
+labels: ["task"]
+body:
+  - type: input
+    id: spec
+    attributes:
+      label: Feature folder
+      placeholder: specs/001-user-login
+    validations:
+      required: true
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective and scope
+      description: What this task delivers, and what it does not.
+    validations:
+      required: true
+  - type: input
+    id: criteria
+    attributes:
+      label: Acceptance criteria covered
+      placeholder: AC-01, AC-02
+    validations:
+      required: true
+  - type: input
+    id: deps
+    attributes:
+      label: Blocked by
+      placeholder: "#12, #13 (or none)"
+  - type: textarea
+    id: files
+    attributes:
+      label: Files to create or change
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence required to close
+      description: The tests or checks that must pass, and what to attach to the PR.
+      value: |
+        - [ ] Tests for each AC above pass
+        - [ ] Checks from docs/verification.md pass
+        - [ ] verification.md rows updated
+    validations:
+      required: true

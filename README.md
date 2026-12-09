@@ -1,0 +1,98 @@
+<div align="center">
+
+# 📐 Spec-First Template
+
+### Build apps with AI the disciplined way: decide first, then let AI code, then prove it works.
+
+**A small GitHub template for solo developers and small teams who build with AI coding agents (Claude Code, Cursor, Copilot, Codex, Gemini CLI…). It turns "vibe coding" into a repeatable 7-phase process with human review gates, specs with numbered acceptance criteria, a shared decision log, and a lessons file so the AI stops repeating the same mistakes.**
+
+[**Use this template**](https://github.com/VectorNguyen/spec-first-template/generate) · [The 7 phases](#-the-7-phases) · [Working as a team](#-working-as-a-team) · [What's inside](#-whats-inside) · [Quick start](#-quick-start)
+
+</div>
+
+---
+
+## 💡 Why
+
+AI agents write code fast, but on their own they:
+
+- start coding before anyone agreed on **what** to build,
+- forget yesterday's decisions in today's chat and quietly reverse them,
+- repeat the same mistake in every new session,
+- say "done" without showing any proof.
+
+This template fixes that with plain Markdown files the AI reads at the start of every session, and a few rules it must follow. No tool to install: copy the template and start.
+
+## 🔁 The 7 phases
+
+Every phase ends at a **gate**: a human reviews the output before the next phase starts.
+
+| Phase | What happens | Output | Human gate |
+|---|---|---|---|
+| **1. Discover & Spec** | The AI asks one question at a time (with 2–3 options and trade-offs), then writes the spec with user stories and numbered acceptance criteria. | `specs/NNN-feature/spec.md` | Approve the spec. **No code yet.** |
+| **1b. Clarify** | The AI scans the spec for gaps (roles, data, errors, edge cases, security…) and asks up to 5 targeted questions. Answers go back into the spec. | Updated spec | No open `[NEEDS CLARIFICATION]` left |
+| **2. Design** | Screens and states (default, loading, empty, error, focus) in Figma / Google Stitch, plus design tokens. | Mockups, `docs/design-system.md` | Approve layout and colours |
+| **3. Plan** | Architecture, data model and small tasks. Every task names its acceptance criteria, files, dependencies and how it will be verified. Then a **read-only consistency check** across spec, plan and tasks. | `plan.md`, `tasks.md` | Approve the plan |
+| **4. Backlog** | Tasks become GitHub Issues (labels, milestone, `Blocked by #…`), placed on a GitHub Project board. | Issues + board | Review drafts before they are created |
+| **5. Build (TDD)** | **One issue = one branch = one fresh AI session = one PR.** Write the failing test for the criterion first, then the code. | Code + tests + PR | PR review, green CI |
+| **6. Verify** | Every acceptance criterion maps to the test or check that proves it. After the build, compare the code with the spec and list anything still missing. | `verification.md` | Evidence for every criterion |
+| **7. Review & Ship** | Code review, security review, deploy, check the live link. Then **listen to real users and feed changes back into the spec.** | Live app, next spec version | Live link works |
+
+Full rules, gates and copy-paste prompts: [`docs/workflow.md`](docs/workflow.md).
+
+## 👥 Working as a team
+
+| Need | Where it lives | Why there |
+|---|---|---|
+| Who is doing what, progress | **GitHub Issues + Projects board** | Status changes every hour; a board shows it better than a file. |
+| What was done in each change | **Pull request description** (template provided) | The AI writes the summary when it opens the PR, so the history stays next to the code. |
+| Decisions the team agreed on | [`docs/DECISIONS.md`](docs/DECISIONS.md) | The AI reads it every session and must not silently reverse a decision. Changes go through a PR, so everyone sees them. |
+| Mistakes the AI must not repeat | [`docs/LESSONS.md`](docs/LESSONS.md) | Same reason: a file is loaded every time; a closed issue is not. |
+| Project rules, stack, structure | [`docs/constitution.md`](docs/constitution.md) | Non-negotiable principles every spec and PR is checked against. |
+
+So there is **no `progress.md` to keep in sync**. When a PR adds a decision or a lesson, it edits `DECISIONS.md` or `LESSONS.md` in the same PR.
+
+## 📦 What's inside
+
+```text
+AGENTS.md                      # Entry point for any AI agent: rules + map (CLAUDE.md points here)
+docs/
+  workflow.md                  # The 7 phases, gates and prompts
+  constitution.md              # Project principles, stack and structure (fill in once)
+  DECISIONS.md                 # Decision log: D01, D02… never edited, only replaced
+  LESSONS.md                   # Mistakes the AI made and the rule that prevents them
+  verification.md              # Which command proves what (and what it does not prove)
+specs/
+  _template/                   # Copy to specs/001-your-feature/
+    spec.md  clarify-checklist.md  plan.md  tasks.md  verification.md  bugfix.md
+.claude/commands/              # Slash commands for Claude Code: /spec /clarify /plan /tasks /analyze /build /verify /ship /log
+.github/
+  ISSUE_TEMPLATE/              # Task and bug issue forms (AC IDs, dependencies, evidence)
+  pull_request_template.md     # Summary, criteria covered, evidence, decisions, lessons
+  workflows/spec-check.yml     # CI: every acceptance criterion must have a verification row
+scripts/check-ac.mjs           # The check above, runnable locally (no dependencies)
+```
+
+## 🚀 Quick start
+
+1. Click **Use this template** and create your repo.
+2. Fill in [`docs/constitution.md`](docs/constitution.md): what the product is, the stack, the folder structure, the rules.
+3. Create a GitHub Project board for the repo (Todo / In progress / In review / Done).
+4. Start your AI agent in the repo and run Phase 1:
+   - Claude Code: `/spec I want to build …`
+   - Any other agent: paste the Phase 1 prompt from [`docs/workflow.md`](docs/workflow.md).
+5. Follow the gates. Run `node scripts/check-ac.mjs` any time to see which criteria still lack proof.
+
+## 🧭 Where the ideas come from
+
+This template grew out of the process I used to build my own apps ([Mom Cafe App](https://github.com/VectorNguyen/mom-cafe-app), [GymMate](https://github.com/VectorNguyen/GymMate), [Tagalong](https://github.com/VectorNguyen/tagalong)) and a team capstone project. It also borrows good ideas from:
+
+- **[GitHub Spec Kit](https://github.com/github/spec-kit):** the project constitution, prioritized and independently testable user stories, `[NEEDS CLARIFICATION]` markers, the clarify step, a read-only consistency check before coding, and checklists that test the *requirements* rather than the code.
+- **[Kiro](https://kiro.dev/docs/specs/):** the requirements → design → tasks split, `WHEN … THE SYSTEM SHALL …` acceptance criteria, always-loaded steering files for product, tech and structure, and a separate bugfix spec (current / expected / unchanged behaviour).
+- **[Superpowers skills](https://github.com/obra/superpowers):** brainstorming one question at a time, writing plans, test-driven development, and verification before claiming completion.
+
+If you want the full tooling (CLI, extensions, IDE), use Spec Kit or Kiro directly. This template is the lightweight, no-install version.
+
+## 📄 License
+
+MIT

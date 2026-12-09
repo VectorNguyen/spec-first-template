@@ -1,0 +1,28 @@
+name: Bug
+description: Something breaks an existing acceptance criterion.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: current
+    attributes:
+      label: Current behaviour
+      description: Steps to reproduce, what happens, device and browser.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: Which acceptance criterion is broken (spec folder and AC ID)?
+    validations:
+      required: true
+  - type: textarea
+    id: unchanged
+    attributes:
+      label: Must keep working
+      description: Nearby behaviour the fix must not break.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshots or logs

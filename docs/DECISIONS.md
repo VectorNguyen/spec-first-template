@@ -1,0 +1,31 @@
+# Decision log
+
+> Why we chose A over B, so the next AI session (or teammate) does not quietly undo it.
+> **Never edit or delete an old entry.** To change a decision, add a new one that says "Replaces Dxx" and mark the old one "Replaced by Dyy".
+> Status: **Agreed** · **Needs team decision** · **Replaced by Dyy**
+
+## How to add one
+
+Copy the block, use the next number, and add it in the same PR as the change it affects.
+
+```markdown
+## Dxx: <short title> (Agreed, YYYY-MM-DD, @who-decided)
+- **Context:** what problem forced a choice.
+- **Decision:** what we will do.
+- **Rejected:** the alternatives and why not.
+- **Affects:** specs, files or AC IDs this touches.
+```
+
+---
+
+## D01: Spec-first workflow with human gates (Agreed, YYYY-MM-DD)
+- **Context:** AI agents build fast but drift from what was agreed.
+- **Decision:** follow `docs/workflow.md`; no code before an approved spec; one issue per branch, per AI session, per PR.
+- **Rejected:** free-form prompting per feature (too much rework); heavy tooling (too much setup for a small team).
+- **Affects:** every feature.
+
+## D02: Progress lives on GitHub, decisions and lessons live in files (Agreed, YYYY-MM-DD)
+- **Context:** the team needs to see who is doing what, and the AI needs stable rules every session.
+- **Decision:** status and ownership on Issues and the Project board; what changed in each PR description; decisions in this file; mistakes in `docs/LESSONS.md`.
+- **Rejected:** a hand-maintained `progress.md` (goes stale, merge conflicts between teammates).
+- **Affects:** `.github/pull_request_template.md`, `AGENTS.md`.
