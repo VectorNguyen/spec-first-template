@@ -55,12 +55,15 @@ You don't have to remember the steps. `AGENTS.md` has a routing table, and each 
 
 | You say | The agent starts with |
 |---|---|
+| "Here's our existing repo" | **onboard**: drafts the constitution, glossary and a list of problems from the code |
 | "I want to build / add …" | **grill** → spec → clarify, then waits for your approval |
+| "Not sure this API / idea works" | **spike**: a time-boxed experiment, findings kept, code thrown away |
 | "This is broken …" or a small tweak | **quick** track |
 | "Spec looks good" | **plan** → independent **critique**, then waits |
 | "Plan approved" | **tasks** → **analyze**, then drafts issues for approval |
 | "Build #12" | **build** (test first) → **verify** → PR |
 | "Ready to release" | **ship** |
+| "Milestone done" | **retro**: repeated lessons become rules, old ones are archived |
 
 Typing `/name` still works when you want to jump to a step.
 
@@ -92,7 +95,7 @@ specs/
   _template/                   # Copy to specs/001-your-feature/
     spec.md  clarify-checklist.md  plan.md  tasks.md  verification.md  bugfix.md
 .claude/
-  skills/                      # One skill per step: grill spec clarify plan critique tasks analyze build verify ship quick log
+  skills/                      # One skill per step: onboard grill spike spec clarify plan critique tasks analyze build verify ship quick log retro
   settings.json                # Hooks: check after every edit, and before Claude says "done"
   hooks/                       # The hook scripts and config.json (which commands they run)
 .github/
@@ -104,7 +107,7 @@ scripts/check-ac.mjs           # The check above, runnable locally (no dependenc
 
 ## 🚀 Quick start
 
-1. Click **Use this template** and create your repo.
+1. Click **Use this template** and create your repo. Adding it to a project that already has code? Copy the files in, then ask the agent to **onboard** the repo first.
 2. Fill in [`docs/constitution.md`](docs/constitution.md): what the product is, the stack, the folder structure, the rules.
 3. Create a GitHub Project board for the repo (Todo / In progress / In review / Done).
 4. Start your AI agent in the repo and just describe what you want, for example *"I want to build a booking page for study rooms"* or *"login fails on iPhone"*. The agent picks the right step itself (grill for new ideas, quick track for bugs), tells you which one, and stops at every gate for your approval. You can also jump to a step with `/grill`, `/plan`, `/build #12`…
