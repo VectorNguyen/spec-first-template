@@ -41,3 +41,9 @@ Copy the block, use the next number, and add it in the same PR as the change it 
 - **Decision:** every step is a skill in `.claude/skills/<name>/SKILL.md` that the agent can load on its own; `AGENTS.md` has a routing table from the kind of request to the first step, and the agent must stop at every gate.
 - **Rejected:** keeping `.claude/commands/` only (manual); an agent that runs all phases without gates (loses human control).
 - **Affects:** `AGENTS.md`, `.claude/skills/`, `docs/workflow.md`, README.
+
+## D05: Onboard, spike and retro skills (Agreed, YYYY-MM-DD)
+- **Context:** the workflow assumed a new project, had no way to answer questions that need an experiment, and let the lessons file grow without limit.
+- **Decision:** `onboard` drafts the constitution, glossary and problem list from an existing codebase without changing code; `spike` runs time-boxed throwaway experiments whose findings go to `research.md`; `retro` after each milestone promotes repeated lessons into rules or checks and archives obsolete ones.
+- **Rejected:** writing specs for every existing feature during onboarding (too slow, invents requirements); keeping spike code (it was never reviewed or tested).
+- **Affects:** `.claude/skills/`, `AGENTS.md`, `docs/workflow.md`, `docs/LESSONS.md`, `scripts/check-ac.mjs`.

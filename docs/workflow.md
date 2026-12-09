@@ -19,6 +19,10 @@ Not every change needs all 7 phases. Pick the track at the start and say which o
 
 If a quick change turns out bigger than expected (new data, new role, a decision to change), stop and move it to the full track. Never the other way round.
 
+## Starting from an existing codebase
+
+If the repo already has code, run **`onboard`** once before anything else. It reads the code and drafts `docs/constitution.md`, `docs/glossary.md` and the real commands in `docs/verification.md`, describes current features in one line each without inventing specs for them, and lists problems (failing tests, naming clashes, secrets, missing access rules) ranked by risk. It changes no source code. You confirm the drafts, pick which problems become quick-track issues, and from then on every new change follows the tracks below.
+
 ## Core rules
 
 1. **No spec, no code.** Nothing is built until `spec.md` and its acceptance criteria are approved.
@@ -57,6 +61,8 @@ A bug that changes no requirement uses `bugfix.md` instead of `spec.md`.
 - `docs` mode (`/grill … docs`) also tests every answer against the existing code and `docs/glossary.md`; use it when extending a live system.
 
 The grilling writes nothing. It ends with a list of agreed decisions, new glossary terms and open questions, and `/spec` turns that into the spec.
+
+**Spike when talking is not enough (`/spike`).** Some questions can only be answered by trying: is this API free and fast enough, can AI read these receipts, does this library work offline. A spike is a time-boxed throwaway experiment on a `spike/<slug>` branch. You approve the question and time box first; the AI measures real results and writes them to `specs/NNN-feature/research.md`; then the code is deleted and only the findings stay. Spikes can also happen during Phase 3 when choosing between approaches.
 
 What a good spec has (see the template):
 - **User stories ranked P1, P2, P3.** Each one must be testable and shippable on its own: building only P1 should already give a usable MVP.
@@ -164,6 +170,15 @@ Per issue:
 - Deploy, then open the live link and run the P1 flows once more.
 - Put the app in front of real users. Their feedback becomes a new spec version (`v1.1`, `v1.2`…) or a new feature folder, and the loop starts again at Phase 1.
 
+### Retro after each milestone (`/retro`)
+
+After a milestone or release (or when `docs/LESSONS.md` passes about 15 active entries), the AI reviews merged PRs, lessons and decisions:
+- lessons that repeat become one rule in `AGENTS.md` or the constitution, or better, a check in hooks or CI;
+- lessons about things that no longer exist are marked obsolete and moved to the archive;
+- open decisions, rework (PRs fixed soon after merging) and where the process felt too heavy are listed.
+
+You approve the diff; it lands as one PR. This keeps the files the AI reads every session short and current.
+
 ---
 
 ## Automatic checks (Claude Code hooks)
@@ -187,7 +202,9 @@ Each step is a skill in `.claude/skills/<name>/SKILL.md`.
 
 | Skill | Phase |
 |---|---|
+| `/onboard` | before Phase 1, existing code only |
 | `/grill <idea> [docs]` | 1 |
+| `/spike <question>` | 1 or 3, when needed |
 | `/spec <idea>` | 1 |
 | `/clarify` | 1b |
 | `/plan` | 3 |
@@ -199,5 +216,6 @@ Each step is a skill in `.claude/skills/<name>/SKILL.md`.
 | `/ship` | 7 |
 | `/quick <bug or change>` | quick track |
 | `/log` | any time: record a decision or a lesson |
+| `/retro` | after a milestone |
 
 Agents without skills: open the matching `.claude/skills/<name>/SKILL.md` and paste or follow it.

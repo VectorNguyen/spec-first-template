@@ -30,6 +30,11 @@ for (const name of folders) {
   const verPath = join(dir, "verification.md");
   if (!existsSync(specPath)) {
     if (existsSync(join(dir, "bugfix.md"))) continue;
+    if (existsSync(join(dir, "research.md"))) {
+      console.log(`! ${name}: only research.md so far (spike findings, no spec yet)`);
+      warnings++;
+      continue;
+    }
     console.log(`✗ ${name}: missing spec.md`);
     errors++;
     continue;

@@ -30,13 +30,16 @@ You do not wait for the user to name a step. Decide where the request belongs, s
 
 | The user… | Start with | Then |
 |---|---|---|
+| Adds this template to a repo that already has code (constitution still unfilled) | `onboard` | gate, then the row that fits the next request |
 | Brings a new product idea or feature, or "I want to build / add …" | `grill` (docs mode if code already exists for it) | `spec` → `clarify` → gate |
+| Hits a question only an experiment can answer (during grill or plan) | `spike` (after the user OKs the time box) | back to where you were |
 | Reports a bug, or asks for a small change (no new screen, data, role or decision) | `quick` | gate: PR review |
 | Approves a spec | `plan` | `critique` → gate |
 | Approves a plan | `tasks` | `analyze` → gate → draft issues → gate |
 | Points to an issue, or says "build / implement #12" | `build` | `verify` → PR |
 | Says a feature is ready, or asks to release | `verify` if not done | `ship` |
 | Settles a rule, or you made a costly mistake | `log` | continue |
+| Finishes a milestone or release, or `docs/LESSONS.md` has grown long | `retro` | gate: approve the diff |
 | Asks a question, wants an explanation or a review | answer it | no workflow, no files |
 
 Rules for routing:
