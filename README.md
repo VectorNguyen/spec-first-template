@@ -6,7 +6,7 @@
 
 **A small GitHub template for solo developers and small teams who build with AI coding agents (Claude Code, Cursor, Copilot, Codex, Gemini CLI…). It turns "vibe coding" into a repeatable 7-phase process with human review gates, specs with numbered acceptance criteria, a shared decision log, and a lessons file so the AI stops repeating the same mistakes.**
 
-[**Use this template**](https://github.com/VectorNguyen/spec-first-template/generate) · [The 7 phases](#-the-7-phases) · [Working as a team](#-working-as-a-team) · [What's inside](#-whats-inside) · [Quick start](#-quick-start)
+[**Use this template**](https://github.com/VectorNguyen/spec-first-template/generate) · [Two tracks](#-two-tracks) · [The 7 phases](#-the-7-phases) · [Working as a team](#-working-as-a-team) · [What's inside](#-whats-inside) · [Quick start](#-quick-start)
 
 </div>
 
@@ -21,7 +21,16 @@ AI agents write code fast, but on their own they:
 - repeat the same mistake in every new session,
 - say "done" without showing any proof.
 
-This template fixes that with plain Markdown files the AI reads at the start of every session, and a few rules it must follow. No tool to install: copy the template and start.
+This template fixes that with plain Markdown files the AI reads at the start of every session, a few rules it must follow, and two small hooks that check the rules automatically. Nothing to install beyond Node: copy the template and start.
+
+## 🛤️ Two tracks
+
+| Track | For | Path |
+|---|---|---|
+| **Quick** `/quick` | A bug or a small change: no new screen, data, role or decision | Bugfix note or a few new criteria → failing test → fix → verify → PR |
+| **Full** | New features, new data or roles, money, permissions, personal data | The 7 phases below |
+
+A quick change that grows moves to the full track, never the other way round.
 
 ## 🔁 The 7 phases
 
@@ -29,10 +38,10 @@ Every phase ends at a **gate**: a human reviews the output before the next phase
 
 | Phase | What happens | Output | Human gate |
 |---|---|---|---|
-| **1. Discover & Spec** | The AI asks one question at a time (with 2–3 options and trade-offs), then writes the spec with user stories and numbered acceptance criteria. | `specs/NNN-feature/spec.md` | Approve the spec. **No code yet.** |
+| **1. Grill & Spec** | The AI **grills** you: one question at a time, each with its recommended answer, walking the decision tree and pushing back on contradictions. It looks up what it can instead of asking. Then it writes the spec with user stories and numbered acceptance criteria, using only glossary terms. | `specs/NNN-feature/spec.md`, `docs/glossary.md` | Approve the spec. **No code yet.** |
 | **1b. Clarify** | The AI scans the spec for gaps (roles, data, errors, edge cases, security…) and asks up to 5 targeted questions. Answers go back into the spec. | Updated spec | No open `[NEEDS CLARIFICATION]` left |
 | **2. Design** | Screens and states (default, loading, empty, error, focus) in Figma / Google Stitch, plus design tokens. | Mockups, `docs/design-system.md` | Approve layout and colours |
-| **3. Plan** | Architecture, data model and small tasks. Every task names its acceptance criteria, files, dependencies and how it will be verified. Then a **read-only consistency check** across spec, plan and tasks. | `plan.md`, `tasks.md` | Approve the plan |
+| **3. Plan** | Architecture, data model and small tasks. Every task names its acceptance criteria, files, dependencies and how it will be verified. Then a **fresh agent critiques it** (pre-mortem, hidden assumptions, simpler alternative), and a **read-only consistency check** runs across spec, plan and tasks. | `plan.md`, `tasks.md` | Approve the plan |
 | **4. Backlog** | Tasks become GitHub Issues (labels, milestone, `Blocked by #…`), placed on a GitHub Project board. | Issues + board | Review drafts before they are created |
 | **5. Build (TDD)** | **One issue = one branch = one fresh AI session = one PR.** Write the failing test for the criterion first, then the code. | Code + tests + PR | PR review, green CI |
 | **6. Verify** | Every acceptance criterion maps to the test or check that proves it. After the build, compare the code with the spec and list anything still missing. | `verification.md` | Evidence for every criterion |
@@ -49,6 +58,7 @@ Full rules, gates and copy-paste prompts: [`docs/workflow.md`](docs/workflow.md)
 | Decisions the team agreed on | [`docs/DECISIONS.md`](docs/DECISIONS.md) | The AI reads it every session and must not silently reverse a decision. Changes go through a PR, so everyone sees them. |
 | Mistakes the AI must not repeat | [`docs/LESSONS.md`](docs/LESSONS.md) | Same reason: a file is loaded every time; a closed issue is not. |
 | Project rules, stack, structure | [`docs/constitution.md`](docs/constitution.md) | Non-negotiable principles every spec and PR is checked against. |
+| Shared vocabulary | [`docs/glossary.md`](docs/glossary.md) | One word, one meaning, so two teammates' AI sessions don't name the same thing differently. |
 
 So there is **no `progress.md` to keep in sync**. When a PR adds a decision or a lesson, it edits `DECISIONS.md` or `LESSONS.md` in the same PR.
 
@@ -61,11 +71,15 @@ docs/
   constitution.md              # Project principles, stack and structure (fill in once)
   DECISIONS.md                 # Decision log: D01, D02… never edited, only replaced
   LESSONS.md                   # Mistakes the AI made and the rule that prevents them
+  glossary.md                  # One term, one meaning; states of each important thing
   verification.md              # Which command proves what (and what it does not prove)
 specs/
   _template/                   # Copy to specs/001-your-feature/
     spec.md  clarify-checklist.md  plan.md  tasks.md  verification.md  bugfix.md
-.claude/commands/              # Slash commands for Claude Code: /spec /clarify /plan /tasks /analyze /build /verify /ship /log
+.claude/
+  commands/                    # Slash commands: /grill /spec /clarify /plan /tasks /critique /analyze /build /verify /ship /quick /log
+  settings.json                # Hooks: check after every edit, and before Claude says "done"
+  hooks/                       # The hook scripts and config.json (which commands they run)
 .github/
   ISSUE_TEMPLATE/              # Task and bug issue forms (AC IDs, dependencies, evidence)
   pull_request_template.md     # Summary, criteria covered, evidence, decisions, lessons
@@ -79,9 +93,10 @@ scripts/check-ac.mjs           # The check above, runnable locally (no dependenc
 2. Fill in [`docs/constitution.md`](docs/constitution.md): what the product is, the stack, the folder structure, the rules.
 3. Create a GitHub Project board for the repo (Todo / In progress / In review / Done).
 4. Start your AI agent in the repo and run Phase 1:
-   - Claude Code: `/spec I want to build …`
+   - Claude Code: `/grill I want to build …`, then `/spec`
    - Any other agent: paste the Phase 1 prompt from [`docs/workflow.md`](docs/workflow.md).
 5. Follow the gates. Run `node scripts/check-ac.mjs` any time to see which criteria still lack proof.
+6. Optional: set your lint and test commands in `.claude/hooks/config.json` so Claude Code runs them automatically.
 
 ## 🧭 Where the ideas come from
 
@@ -89,7 +104,10 @@ This template grew out of the process I used to build my own apps ([Mom Cafe App
 
 - **[GitHub Spec Kit](https://github.com/github/spec-kit):** the project constitution, prioritized and independently testable user stories, `[NEEDS CLARIFICATION]` markers, the clarify step, a read-only consistency check before coding, and checklists that test the *requirements* rather than the code.
 - **[Kiro](https://kiro.dev/docs/specs/):** the requirements → design → tasks split, `WHEN … THE SYSTEM SHALL …` acceptance criteria, always-loaded steering files for product, tech and structure, and a separate bugfix spec (current / expected / unchanged behaviour).
+- **[Matt Pocock's skills](https://github.com/mattpocock/skills):** `/grill-me` and `/grill-with-docs`, the AI interviewing you relentlessly, one decision at a time with a recommended answer, before anything is planned; and checking a plan against the existing code and domain language.
 - **[Superpowers skills](https://github.com/obra/superpowers):** brainstorming one question at a time, writing plans, test-driven development, and verification before claiming completion.
+- **[BMAD Method](https://github.com/bmad-code-org/BMAD-METHOD):** scaling the process to the size of the change, from a quick bug fix to a full feature.
+- **[Claude Code hooks](https://code.claude.com/docs/en/hooks):** running checks automatically instead of trusting the AI to remember them.
 
 If you want the full tooling (CLI, extensions, IDE), use Spec Kit or Kiro directly. This template is the lightweight, no-install version.
 

@@ -1,0 +1,10 @@
+{
+  "_readme": "Commands the Claude Code hooks run. {file} is replaced by the edited file's path. Leave a command empty to turn it off. See docs/workflow.md > Automatic checks.",
+  "afterEdit": {
+    "match": "\\.(ts|tsx|js|jsx|mjs|cjs)$",
+    "command": ""
+  },
+  "onStop": [
+    "node scripts/check-ac.mjs"
+  ]
+}
