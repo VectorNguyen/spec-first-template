@@ -29,3 +29,9 @@ Copy the block, use the next number, and add it in the same PR as the change it 
 - **Decision:** status and ownership on Issues and the Project board; what changed in each PR description; decisions in this file; mistakes in `docs/LESSONS.md`.
 - **Rejected:** a hand-maintained `progress.md` (goes stale, merge conflicts between teammates).
 - **Affects:** `.github/pull_request_template.md`, `AGENTS.md`.
+
+## D03: Two tracks, grilling before specs, independent critique, automatic checks (Agreed, YYYY-MM-DD)
+- **Context:** the full process is too heavy for small fixes, and an AI reviewing its own plan tends to approve it.
+- **Decision:** a quick track for bugs and small changes; `/grill` before every full-track spec; `/critique` by a fresh agent before a plan is approved; shared terms in `docs/glossary.md`; Claude Code hooks run checks after edits and before "done".
+- **Rejected:** one process for every change (people skip it); a team of many specialised AI roles (too heavy for a small team).
+- **Affects:** `docs/workflow.md`, `.claude/commands/`, `.claude/settings.json`.

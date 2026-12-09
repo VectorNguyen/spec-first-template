@@ -1,13 +1,23 @@
 # The 7-phase workflow
 
 Each phase produces a file and ends at a **human gate**. The AI stops at every gate and waits for approval.
-A small change (one screen, one rule) can run phases 1–3 in a few minutes; a new product runs them over days. Skip nothing, just scale it.
 
 ```
-1 Discover & Spec → 1b Clarify → 2 Design → 3 Plan (+ analyze) → 4 Backlog → 5 Build (TDD) → 6 Verify (+ converge) → 7 Review & Ship
+1 Grill → Spec → 1b Clarify → 2 Design → 3 Plan (+ critique, analyze) → 4 Backlog → 5 Build (TDD) → 6 Verify (+ converge) → 7 Review & Ship
        ↑                                                                                                                   │
        └──────────────────────────── real-user feedback becomes the next spec version ─────────────────────────────────────┘
 ```
+
+## Choose a track
+
+Not every change needs all 7 phases. Pick the track at the start and say which one in the issue.
+
+| Track | Use it when | Steps |
+|---|---|---|
+| **Quick** (`/quick`) | A bug, or a small change: no new screen, no new data or role, no change to an agreed decision, about a day of work | `bugfix.md` or a few new AC in the existing spec → failing test → fix → verify → PR |
+| **Full** | A new feature or product, new data or roles, a new external service, or anything touching money, permissions or personal data | All 7 phases below |
+
+If a quick change turns out bigger than expected (new data, new role, a decision to change), stop and move it to the full track. Never the other way round.
 
 ## Core rules
 
@@ -33,11 +43,20 @@ A bug that changes no requirement uses `bugfix.md` instead of `spec.md`.
 
 ---
 
-## Phase 1: Discover & Spec
+## Phase 1: Grill, then Spec
 
 **Goal:** agree on *what* to build and *why*, before *how*.
-**Output:** `specs/NNN-feature/spec.md` with prioritized user stories and acceptance criteria `AC-01, AC-02…`.
+**Output:** `specs/NNN-feature/spec.md` with prioritized user stories and acceptance criteria `AC-01, AC-02…`; new terms in `docs/glossary.md`.
 **Gate:** the owner approves the spec. No code, no issues yet.
+
+**Grill first (`/grill`).** The AI interviews you instead of you prompting it:
+- one question at a time, each with its **recommended answer** and the trade-offs;
+- it never asks what it can look up in the code or docs;
+- it walks the **design tree**, settling the decisions others depend on first (who and why → scope → flows → data → roles → edge cases → how we know it works);
+- it pushes back on contradictions and on vague words with no number;
+- `docs` mode (`/grill … docs`) also tests every answer against the existing code and `docs/glossary.md`; use it when extending a live system.
+
+The grilling writes nothing. It ends with a list of agreed decisions, new glossary terms and open questions, and `/spec` turns that into the spec.
 
 What a good spec has (see the template):
 - **User stories ranked P1, P2, P3.** Each one must be testable and shippable on its own: building only P1 should already give a usable MVP.
@@ -47,8 +66,9 @@ What a good spec has (see the template):
 - **Out of scope**, written down. Most scope creep starts with things nobody said "no" to.
 - **Edge cases and failure cases**: empty, offline, wrong input, two people editing at once, no permission.
 - **`[NEEDS CLARIFICATION: …]`** wherever the answer is not known yet. Never guess silently.
+- **Only glossary terms.** If a new word is needed, add it to `docs/glossary.md` first.
 
-Prompt:
+Prompt for agents without slash commands:
 ```text
 Run Phase 1 for: <feature or product idea>.
 Read AGENTS.md, docs/constitution.md and docs/DECISIONS.md first, and the existing code if any.
@@ -90,11 +110,18 @@ Each task names: goal, AC IDs, files to create or change, dependencies, and how 
 Mark tasks that can run in parallel with `[P]` (different files, no shared dependency).
 Group tasks by user story so P1 can ship before P2 is started.
 
-**Before the gate, run the consistency check** (`/analyze`). It is read-only and reports:
+**Before the gate, run an independent critique** (`/critique`). A fresh agent that has not seen the conversation reads only the files and plays the skeptic:
+- a **pre-mortem**: "three months later this failed; the 5 most likely reasons";
+- hidden assumptions, a simpler alternative for P1 if one exists, untestable criteria, and conflicts with the constitution, decisions, lessons or glossary.
+
+The session that wrote the plan does not review it, because it tends to defend its own work. You decide which findings to act on; accepted trade-offs go to `docs/DECISIONS.md`, the rest to "Risks" in `plan.md`. A critique of the spec before planning is also worth it for big features.
+
+**Then run the consistency check** (`/analyze`). It is read-only and reports:
 - criteria with no task, and tasks with no criterion,
 - contradictions between spec, plan and tasks,
 - anything that breaks `docs/constitution.md` (always critical),
-- vague words with no number ("fast", "secure", "intuitive").
+- vague words with no number ("fast", "secure", "intuitive"),
+- words that differ from `docs/glossary.md`.
 
 ## Phase 4: Backlog
 
@@ -139,18 +166,32 @@ Per issue:
 
 ---
 
+## Automatic checks (Claude Code hooks)
+
+Rules written in a file can be forgotten; checks a machine runs cannot. `.claude/settings.json` wires two hooks, configured in `.claude/hooks/config.json`:
+
+| Hook | When | What it does by default | Configure |
+|---|---|---|---|
+| After edit | Claude edits or writes a file | A file under `specs/` → runs `check-ac`; a code file → runs `afterEdit.command` on it (off until you set it) | `afterEdit.match`, `afterEdit.command` (use `{file}` for the path), for example `npx eslint --fix {file}` |
+| Before finishing | Claude is about to end its turn | Runs every `onStop` command; if one fails, Claude must keep working (or report "not verified") instead of saying done | `onStop`, for example add `npm test --silent` |
+
+A failing check is shown to Claude, which fixes it right away. The stop hook blocks only once per attempt, so it cannot loop. Hooks need Node 18+; other agents can run the same commands in CI.
+
 ## Slash commands (Claude Code)
 
 | Command | Phase |
 |---|---|
+| `/grill <idea> [docs]` | 1 |
 | `/spec <idea>` | 1 |
 | `/clarify` | 1b |
 | `/plan` | 3 |
 | `/tasks` | 3 |
-| `/analyze` | 3 (read-only check) |
+| `/critique` | 3 (independent review, read-only) |
+| `/analyze` | 3 (consistency check, read-only) |
 | `/build #<issue>` | 5 |
 | `/verify` | 6 |
 | `/ship` | 7 |
+| `/quick <bug or change>` | quick track |
 | `/log` | any time: record a decision or a lesson |
 
 Other agents: paste the prompt from the matching file in `.claude/commands/`.

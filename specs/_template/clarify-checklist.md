@@ -30,7 +30,7 @@
 - [ ] Are secrets, personal data and payments handled explicitly?
 
 ## Consistency
-- [ ] Is each term used with one meaning only (no "order" vs "booking" for the same thing)?
+- [ ] Is each term used with one meaning only, and does it match `docs/glossary.md` (no "order" vs "booking" for the same thing)?
 - [ ] Does anything conflict with `docs/constitution.md` or `docs/DECISIONS.md`?
 
 ## Testability

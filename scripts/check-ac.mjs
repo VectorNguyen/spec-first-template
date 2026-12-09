@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Checks every specs/NNN-*/ folder:
 //   - each AC-xx in spec.md has a row in verification.md
+//     (an error once tasks.md exists; only a warning while the spec is still being written)
 //   - verification.md has no AC that spec.md does not define
 //   - reports open [NEEDS CLARIFICATION] markers (warning only)
 // specs/_template is skipped. No dependencies.
@@ -41,9 +42,12 @@ for (const name of folders) {
     warnings++;
   }
   if (!existsSync(verPath)) {
-    if (defined.size) {
-      console.log(`✗ ${name}: ${defined.size} criteria but no verification.md`);
+    if (defined.size && existsSync(join(dir, "tasks.md"))) {
+      console.log(`✗ ${name}: ${defined.size} criteria and tasks.md, but no verification.md`);
       errors++;
+    } else if (defined.size) {
+      console.log(`! ${name}: ${defined.size} criteria, not planned yet (no tasks.md or verification.md)`);
+      warnings++;
     }
     continue;
   }

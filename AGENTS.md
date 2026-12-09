@@ -10,7 +10,8 @@ Before writing or changing any code, read these files **with your tools, in this
 1. `docs/constitution.md`: project principles, stack and structure.
 2. `docs/DECISIONS.md`: decisions in force. A newer decision that says "Replaces Dxx" wins over Dxx.
 3. `docs/LESSONS.md`: mistakes made before and the rule that prevents each one.
-4. The issue you are working on, and the feature folder it points to (`specs/NNN-feature/`).
+4. `docs/glossary.md`: the only names to use for things, in specs, code and UI.
+5. The issue you are working on, and the feature folder it points to (`specs/NNN-feature/`).
 
 Then start your first reply with:
 
@@ -34,7 +35,8 @@ Memory of an earlier chat does not count as reading. If a file is missing, say s
 7. **Never reverse a decision silently.** To change one, add a new entry to `docs/DECISIONS.md` that says "Replaces Dxx", in the same PR, and get it approved.
 8. **Never weaken a test to make it pass.** If a test is wrong, fix it and explain why in the PR.
 9. **Secrets stay out of the repo** and out of client bundles.
-10. **Stay in scope.** Do the issue. Note other problems you find in the PR under "Follow-ups"; do not fix them in this PR.
+10. **One word, one meaning.** Use the terms in `docs/glossary.md`. A new term goes into the glossary in the same PR.
+11. **Stay in scope.** Do the issue. Note other problems you find in the PR under "Follow-ups"; do not fix them in this PR.
 
 ## 3. End of every task
 
@@ -48,13 +50,18 @@ Memory of an earlier chat does not count as reading. If a file is missing, say s
 
 | When you need to… | Read |
 |---|---|
-| Understand the 7 phases and gates | `docs/workflow.md` |
+| Understand the tracks, 7 phases and gates | `docs/workflow.md` |
+| Know what a word means | `docs/glossary.md` |
 | Know the stack, folders, naming | `docs/constitution.md` |
 | Write a spec, plan or tasks | `specs/_template/` |
 | Check a spec before planning | `specs/_template/clarify-checklist.md` |
 | Fix a bug | `specs/_template/bugfix.md` |
 | Know which command proves what | `docs/verification.md` |
 
-## 5. When you are stuck
+## 5. Automatic checks
+
+In Claude Code, hooks in `.claude/settings.json` run checks after each edit and before you finish (configured in `.claude/hooks/config.json`). When a hook reports a failure, fix it or report it as "not verified" with the reason. Never disable a hook to get past it.
+
+## 6. When you are stuck
 
 Say where you are stuck, what you tried, and who needs to decide. Do not keep retrying the same thing, and do not mark the issue done.
