@@ -1,7 +1,11 @@
 ---
-description: Phase 1. Write the spec for a feature from a grilling session (or run one first). No code.
-argument-hint: <feature or product idea>
+name: spec
+description: "Turn agreed decisions into specs/NNN-feature/spec.md with ranked user stories and numbered acceptance criteria. No code."
+when_to_use: "Use after a grilling session, or when the user asks to write or update a spec."
+argument-hint: "<feature or product idea>"
 ---
+> If you were invoked without arguments, $ARGUMENTS means the user's latest request in this conversation.
+
 Write the spec for: $ARGUMENTS
 
 1. Read AGENTS.md, docs/constitution.md, docs/DECISIONS.md, docs/LESSONS.md, docs/glossary.md and the code that relates to this idea. Print the session check.

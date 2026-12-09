@@ -1,7 +1,11 @@
 ---
-description: Phase 3. Write the technical plan for an approved spec. No code, no issues.
-argument-hint: [specs/NNN-feature] [stack notes]
+name: plan
+description: "Write the technical plan for an approved spec: approaches, architecture, data model, interfaces, risks. No code, no issues."
+when_to_use: "Use when the user approves a spec and asks how to build it, or asks for a plan."
+argument-hint: "[specs/NNN-feature] [stack notes]"
 ---
+> If you were invoked without arguments, $ARGUMENTS means the user's latest request in this conversation.
+
 Write the plan for $ARGUMENTS.
 
 1. Refuse if spec.md is not marked Approved or still has [NEEDS CLARIFICATION] markers that are not explicitly deferred; tell me what is missing.

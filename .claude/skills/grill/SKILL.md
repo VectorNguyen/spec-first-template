@@ -1,7 +1,11 @@
 ---
-description: Phase 1. Interview me relentlessly, one decision at a time, until we agree on what to build. Writes nothing.
-argument-hint: <idea, feature or plan> [docs]
+name: grill
+description: "Interview the user one decision at a time, each question with a recommended answer, until you agree on what to build. Writes nothing."
+when_to_use: "Use first whenever the user brings a new product idea, a new feature, or a plan that is not yet a spec (\"I want to build…\", \"let's add…\", \"grill me\"). Use docs mode when the repo already has code for that area."
+argument-hint: "<idea, feature or plan> [docs]"
 ---
+> If you were invoked without arguments, $ARGUMENTS means the user's latest request in this conversation.
+
 Grill me about: $ARGUMENTS
 
 Goal: reach a shared understanding of what we are building and why, before any spec or code exists.

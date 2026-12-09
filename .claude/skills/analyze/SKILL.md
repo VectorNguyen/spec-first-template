@@ -1,7 +1,11 @@
 ---
-description: Read-only consistency check across spec, plan and tasks before building.
-argument-hint: [specs/NNN-feature]
+name: analyze
+description: "Read-only consistency check across spec, plan and tasks before any code is written."
+when_to_use: "Use after tasks.md is written and before building, or when the user asks whether the spec, plan and tasks agree."
+argument-hint: "[specs/NNN-feature]"
 ---
+> If you were invoked without arguments, $ARGUMENTS means the user's latest request in this conversation.
+
 Analyze $ARGUMENTS. This command is READ-ONLY: do not modify any file.
 
 Read spec.md, plan.md, tasks.md, docs/constitution.md, docs/DECISIONS.md and docs/glossary.md, then report in a table (ID, severity, where, finding, suggested fix):

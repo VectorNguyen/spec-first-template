@@ -1,7 +1,11 @@
 ---
-description: Phase 6. Prove every acceptance criterion in the running app and list what is still missing.
-argument-hint: [specs/NNN-feature or #issue]
+name: verify
+description: "Prove every acceptance criterion in the running app, update verification.md, and append tasks for anything still missing."
+when_to_use: "Use after an issue or feature is built, before saying it is done, or when the user asks to test or verify."
+argument-hint: "[specs/NNN-feature or #issue]"
 ---
+> If you were invoked without arguments, $ARGUMENTS means the user's latest request in this conversation.
+
 Verify $ARGUMENTS.
 
 1. Start the app locally (or use the preview URL). Using Playwright or a real browser at phone size (390×844) and desktop size, run: the happy path, each error path, and each role, for every acceptance criterion in scope. Check that data really persists.

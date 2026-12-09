@@ -1,7 +1,11 @@
 ---
-description: Phase 1b. Find gaps in the current spec and ask up to 5 targeted questions.
-argument-hint: [specs/NNN-feature]
+name: clarify
+description: "Scan a draft spec for gaps and ask up to 5 targeted questions, writing answers back into the spec."
+when_to_use: "Use right after a spec is drafted, before planning, or when a spec has [NEEDS CLARIFICATION] markers."
+argument-hint: "[specs/NNN-feature]"
 ---
+> If you were invoked without arguments, $ARGUMENTS means the user's latest request in this conversation.
+
 Clarify the spec in $ARGUMENTS (or the most recent specs/NNN-* folder if none is given).
 
 1. Read the spec, docs/constitution.md, docs/DECISIONS.md and docs/glossary.md.
