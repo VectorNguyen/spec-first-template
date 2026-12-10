@@ -47,3 +47,9 @@ Copy the block, use the next number, and add it in the same PR as the change it 
 - **Decision:** `onboard` drafts the constitution, glossary and problem list from an existing codebase without changing code; `spike` runs time-boxed throwaway experiments whose findings go to `research.md`; `retro` after each milestone promotes repeated lessons into rules or checks and archives obsolete ones.
 - **Rejected:** writing specs for every existing feature during onboarding (too slow, invents requirements); keeping spike code (it was never reviewed or tested).
 - **Affects:** `.claude/skills/`, `AGENTS.md`, `docs/workflow.md`, `docs/LESSONS.md`, `scripts/check-ac.mjs`.
+
+## D06: Machine-checked PR rules, a design step, a stack guide, and MCP over browser automation (Agreed, YYYY-MM-DD)
+- **Context:** rules written only in files were skipped by people and agents; design had no concrete step; stacks were chosen by habit; agents spent many steps and tokens clicking through websites.
+- **Decision:** CI fails a PR without a linked issue or evidence, with an edited past decision, or with a committed secret; a `design` skill builds on UI UX Pro Max and the Figma or Stitch MCP; a `stack` skill sizes the project (L1–L4) from `docs/stack-guide.md`; `docs/tools.md` lists MCP servers and CLIs to connect, and agents prefer them over browser automation.
+- **Rejected:** writing our own design rule library (UI UX Pro Max already covers it); one fixed stack for every project (wrong for both prototypes and production).
+- **Affects:** `.github/workflows/pr-rules.yml`, `scripts/`, `.claude/skills/design`, `.claude/skills/stack`, `docs/tools.md`, `docs/stack-guide.md`, `AGENTS.md`, `docs/workflow.md`, README.

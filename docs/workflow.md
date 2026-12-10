@@ -96,14 +96,21 @@ The AI walks the spec through `specs/_template/clarify-checklist.md` (scope, rol
 
 The checklist tests the *requirements*, not the code: "Is 'fast' given a number?", not "Does the page load fast?".
 
-## Phase 2: Design
+## Before Phase 2: choose the stack (`/stack`)
+
+Once the first spec is approved and `docs/constitution.md` has no stack yet, the `stack` skill sizes the project (L1 prototype, L2 personal app, L3 team or course project, L4 production) using [`docs/stack-guide.md`](stack-guide.md), asks only what the spec does not answer, and offers 2–3 stacks with trade-offs and free-tier limits. You choose; it fills the constitution's stack table, records the decision, and lists the MCP servers from [`docs/tools.md`](tools.md) worth connecting. Run it again when a new requirement (payments, personal data, more roles) moves the project up a level.
+
+## Phase 2: Design (`/design`)
 
 **Goal:** see the product before it is built.
-**Output:** screens in Figma or Google Stitch; tokens in `docs/design-system.md`.
-**Gate:** the owner approves layout, colours and states.
+**Output:** `docs/design-system.md` (tokens and components) and screens in Figma, Google Stitch or a static `design/` page.
+**Gate:** the owner approves the direction, layout, colours and states.
 
-- Every screen shows its **five states**: default, loading, empty, error, hover/focus.
-- Record colour, type, spacing and radius as tokens so the code uses names, not hex values.
+- Uses the **UI UX Pro Max** skill for styles, palettes and UX rules when installed, and the **Figma** or **Stitch** MCP to draw; see [`docs/tools.md`](tools.md).
+- Starts with 2–3 visual directions to choose from; never the generic gradient-and-cards look.
+- Every screen shows its **five states** (default, loading, empty, error, focus/hover) at phone and desktop size, and names the stories and AC IDs it serves.
+- Colour, type, spacing and radius become named tokens so the code never uses raw values.
+- A checklist (hierarchy, spacing, real content, accessibility, nothing outside the spec) runs before you see it.
 - Skip this phase for back-end-only work.
 
 ## Phase 3: Plan
@@ -192,6 +199,19 @@ Rules written in a file can be forgotten; checks a machine runs cannot. `.claude
 
 A failing check is shown to Claude, which fixes it right away. The stop hook blocks only once per attempt, so it cannot loop. Hooks need Node 18+; other agents can run the same commands in CI.
 
+## Checks in CI
+
+The same rules are enforced on every pull request, whatever agent or person wrote it:
+
+| Check | Fails when |
+|---|---|
+| **Spec check** (`scripts/check-ac.mjs`) | An acceptance criterion has no row in its feature's `verification.md` once tasks exist |
+| **PR description** (`scripts/check-pr.mjs`) | No `Closes #…` (unless labelled `no-issue`), an empty Evidence section, or a template section deleted |
+| **Decisions are append-only** (`scripts/check-decisions.mjs`) | An existing `Dxx` entry in `docs/DECISIONS.md` is edited or deleted (only "Replaced by Dyy" may be added to its heading) |
+| **No secrets committed** (gitleaks) | A commit in the PR contains something that looks like a key, token or password; `.gitleaks.toml` lists allowed test fixtures |
+
+Turn on branch protection for `main` and mark these checks as required, so nothing merges while one is red.
+
 ## Skills: automatic or by name
 
 Each step is a skill in `.claude/skills/<name>/SKILL.md`.
@@ -207,6 +227,8 @@ Each step is a skill in `.claude/skills/<name>/SKILL.md`.
 | `/spike <question>` | 1 or 3, when needed |
 | `/spec <idea>` | 1 |
 | `/clarify` | 1b |
+| `/stack` | before 2 (once per project, or when the level changes) |
+| `/design` | 2 |
 | `/plan` | 3 |
 | `/tasks` | 3 |
 | `/critique` | 3 (independent review, read-only) |

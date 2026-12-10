@@ -34,7 +34,10 @@ You do not wait for the user to name a step. Decide where the request belongs, s
 | Brings a new product idea or feature, or "I want to build / add …" | `grill` (docs mode if code already exists for it) | `spec` → `clarify` → gate |
 | Hits a question only an experiment can answer (during grill or plan) | `spike` (after the user OKs the time box) | back to where you were |
 | Reports a bug, or asks for a small change (no new screen, data, role or decision) | `quick` | gate: PR review |
-| Approves a spec | `plan` | `critique` → gate |
+| Approves a spec, and `docs/constitution.md` has no tech stack yet | `stack` | gate → `design` or `plan` |
+| Approves a spec with screens (stack settled) | `design` | gate → `plan` |
+| Approves a spec without screens, or approves the design | `plan` | `critique` → gate |
+| Asks which database, framework or language to use | `stack` | gate |
 | Approves a plan | `tasks` | `analyze` → gate → draft issues → gate |
 | Points to an issue, or says "build / implement #12" | `build` | `verify` → PR |
 | Says a feature is ready, or asks to release | `verify` if not done | `ship` |
@@ -78,6 +81,8 @@ Rules for routing:
 | Understand the tracks, 7 phases and gates | `docs/workflow.md` |
 | Know what a word means | `docs/glossary.md` |
 | Know the stack, folders, naming | `docs/constitution.md` |
+| Choose a stack for a project's size | `docs/stack-guide.md` |
+| Connect GitHub, Figma, Supabase, Playwright… | `docs/tools.md` (use MCP or CLI, not browser automation) |
 | Write a spec, plan or tasks | `specs/_template/` |
 | Check a spec before planning | `specs/_template/clarify-checklist.md` |
 | Fix a bug | `specs/_template/bugfix.md` |

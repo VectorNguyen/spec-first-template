@@ -1,0 +1,8 @@
+# gitleaks configuration: default rules plus allow-listed paths.
+# Add a path or regex here only for test fixtures that look like secrets but are not.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Template placeholders"
+paths = ['''\.env\.example$''']
