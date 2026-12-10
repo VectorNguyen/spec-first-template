@@ -59,7 +59,8 @@ You don't have to remember the steps. `AGENTS.md` has a routing table, and each 
 | "I want to build / add …" | **grill** → spec → clarify, then waits for your approval |
 | "Not sure this API / idea works" | **spike**: a time-boxed experiment, findings kept, code thrown away |
 | "This is broken …" or a small tweak | **quick** track |
-| "Spec looks good" | **plan** → independent **critique**, then waits |
+| "Spec looks good" | **stack** (first time) → **design** (if there are screens) → **plan** → independent **critique**, then waits |
+| "Which database should I use?" | **stack**: sizes the project and compares 2–3 options |
 | "Plan approved" | **tasks** → **analyze**, then drafts issues for approval |
 | "Build #12" | **build** (test first) → **verify** → PR |
 | "Ready to release" | **ship** |
@@ -90,6 +91,8 @@ docs/
   DECISIONS.md                 # Decision log: D01, D02… never edited, only replaced
   LESSONS.md                   # Mistakes the AI made and the rule that prevents them
   glossary.md                  # One term, one meaning; states of each important thing
+  stack-guide.md               # Which stack for which project size (L1 prototype → L4 production)
+  tools.md                     # MCP servers, CLIs and skills to connect, with install commands
   verification.md              # Which command proves what (and what it does not prove)
 specs/
   _template/                   # Copy to specs/001-your-feature/
@@ -102,17 +105,19 @@ specs/
   ISSUE_TEMPLATE/              # Task and bug issue forms (AC IDs, dependencies, evidence)
   pull_request_template.md     # Summary, criteria covered, evidence, decisions, lessons
   workflows/spec-check.yml     # CI: every acceptance criterion must have a verification row
-scripts/check-ac.mjs           # The check above, runnable locally (no dependencies)
+  workflows/pr-rules.yml       # CI: PR follows the template, decisions are append-only, no secrets
+scripts/                       # check-ac, check-pr, check-decisions: the CI checks, runnable locally
 ```
 
 ## 🚀 Quick start
 
 1. Click **Use this template** and create your repo. Adding it to a project that already has code? Copy the files in, then ask the agent to **onboard** the repo first.
-2. Fill in [`docs/constitution.md`](docs/constitution.md): what the product is, the stack, the folder structure, the rules.
-3. Create a GitHub Project board for the repo (Todo / In progress / In review / Done).
-4. Start your AI agent in the repo and just describe what you want, for example *"I want to build a booking page for study rooms"* or *"login fails on iPhone"*. The agent picks the right step itself (grill for new ideas, quick track for bugs), tells you which one, and stops at every gate for your approval. You can also jump to a step with `/grill`, `/plan`, `/build #12`…
-5. Follow the gates. Run `node scripts/check-ac.mjs` any time to see which criteria still lack proof.
-6. Optional: set your lint and test commands in `.claude/hooks/config.json` so Claude Code runs them automatically.
+2. Connect the tools you need from [`docs/tools.md`](docs/tools.md): GitHub, Figma or Stitch, Supabase or Firebase, Playwright, Vercel. MCP servers are faster and cheaper than letting the agent click through websites.
+3. Fill in [`docs/constitution.md`](docs/constitution.md): what the product is and the rules. Leave the stack empty if unsure; the agent's `stack` step recommends one for the project's size.
+4. Create a GitHub Project board for the repo (Todo / In progress / In review / Done).
+5. Start your AI agent in the repo and just describe what you want, for example *"I want to build a booking page for study rooms"* or *"login fails on iPhone"*. The agent picks the right step itself (grill for new ideas, quick track for bugs), tells you which one, and stops at every gate for your approval. You can also jump to a step with `/grill`, `/plan`, `/build #12`…
+6. Follow the gates. Run `node scripts/check-ac.mjs` any time to see which criteria still lack proof.
+7. Turn on branch protection for `main` and require the CI checks. Optional: set your lint and test commands in `.claude/hooks/config.json` so Claude Code runs them automatically.
 
 ## 🧭 Where the ideas come from
 
@@ -124,6 +129,8 @@ This template grew out of the process I used to build my own apps ([Mom Cafe App
 - **[Superpowers skills](https://github.com/obra/superpowers):** brainstorming one question at a time, writing plans, test-driven development, and verification before claiming completion.
 - **[BMAD Method](https://github.com/bmad-code-org/BMAD-METHOD):** scaling the process to the size of the change, from a quick bug fix to a full feature.
 - **[Claude Code hooks](https://code.claude.com/docs/en/hooks):** running checks automatically instead of trusting the AI to remember them.
+- **[UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill):** the design rules, styles and palettes the `design` step builds on.
+- **[gitleaks](https://github.com/gitleaks/gitleaks):** the secret scan in CI.
 
 If you want the full tooling (CLI, extensions, IDE), use Spec Kit or Kiro directly. This template is the lightweight, no-install version.
 
